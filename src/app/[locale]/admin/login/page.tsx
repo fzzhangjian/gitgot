@@ -1,12 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { createClient } from "@/lib/supabase/client"
 import { GitFork } from "lucide-react"
 
 export default function AdminLoginPage() {
   const t = useTranslations("admin")
+  const locale = useLocale()
   const [loading, setLoading] = useState(false)
 
   const handleLogin = async () => {
@@ -15,7 +16,7 @@ export default function AdminLoginPage() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "github",
       options: {
-        redirectTo: `${window.location.origin}/admin/solutions`,
+        redirectTo: `${window.location.origin}/${locale}/admin/solutions`,
       },
     })
     if (error) {

@@ -25,8 +25,8 @@ export default function AdminSolutionEditPage({
   const router = useRouter()
   const [locale, setLocale] = useState("zh")
   const [solutionId, setSolutionId] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
   const [categories, setCategories] = useState<Category[]>([])
 
   const [form, setForm] = useState({
@@ -58,11 +58,14 @@ export default function AdminSolutionEditPage({
     if (!locale) return
     const fetchCategories = async () => {
       const supabase = createClient()
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("categories")
         .select("*")
         .order("sort_order")
-      if (data) setCategories(data as Category[])
+      if (error) {
+        console.error("Failed to fetch categories", error)
+        setErrorMessage(error.message)
+      } else if (data) setCategories(data as Category[])
     }
     fetchCategories()
   }, [locale])
@@ -71,11 +74,16 @@ export default function AdminSolutionEditPage({
     if (!solutionId || !locale) return
     const fetch = async () => {
       const supabase = createClient()
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("solutions")
         .select("*, projects(*)")
         .eq("id", solutionId)
         .single()
+      if (error) {
+        console.error("Failed to fetch solution", error)
+        setErrorMessage(error.message)
+        return
+      }
       if (data) {
         const s = data as Solution & { projects: any[] }
         setForm({
@@ -137,28 +145,53 @@ export default function AdminSolutionEditPage({
       source_author: form.source_author || null,
     }
 
+    setErrorMessage("")
+
     try {
       if (solutionId) {
-        await supabase.from("solutions").update(solutionData).eq("id", solutionId)
-        await supabase.from("projects").delete().eq("solution_id", solutionId)
+        const { error: solutionError } = await supabase
+          .from("solutions")
+          .update(solutionData)
+          .eq("id", solutionId)
+        if (solutionError) throw solutionError
+
+        const { error: deleteProjectsError } = await supabase
+          .from("projects")
+          .delete()
+          .eq("solution_id", solutionId)
+        if (deleteProjectsError) throw deleteProjectsError
+
         if (projects.length > 0) {
-          await supabase.from("projects").insert(
-            projects.map((p) => ({ ...p, solution_id: solutionId }))
+          const { error: insertProjectsError } = await supabase.from("projects").insert(
+            projects.map((p, index) => ({ ...p, sort_order: index, solution_id: solutionId }))
           )
+          if (insertProjectsError) throw insertProjectsError
         }
       } else {
-        const { data } = await supabase.from("solutions").insert(solutionData).select("id").single()
+        const { data, error: insertSolutionError } = await supabase
+          .from("solutions")
+          .insert(solutionData)
+          .select("id")
+          .single()
+        if (insertSolutionError) throw insertSolutionError
+
         if (data && projects.length > 0) {
-          await supabase.from("projects").insert(
-            projects.map((p) => ({ ...p, solution_id: data.id }))
+          const { error: insertProjectsError } = await supabase.from("projects").insert(
+            projects.map((p, index) => ({ ...p, sort_order: index, solution_id: data.id }))
           )
+          if (insertProjectsError) throw insertProjectsError
         }
       }
       router.push(`/${locale}/admin/solutions`)
     } catch (err) {
-      console.error(err)
+      const message = err && typeof err === "object" && "message" in err
+        ? String(err.message)
+        : "保存失败，请稍后重试"
+      console.error("Failed to save solution", err)
+      setErrorMessage(message)
+    } finally {
+      setSaving(false)
     }
-    setSaving(false)
   }
 
   return (
@@ -170,6 +203,12 @@ export default function AdminSolutionEditPage({
         <ArrowLeft size={16} />
         {t("cancel")}
       </Link>
+
+      {errorMessage && (
+        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {errorMessage}
+        </div>
+      )}
 
       <h1 className="text-2xl font-bold mb-6">
         {solutionId ? t("edit_solution") : t("new_solution")}

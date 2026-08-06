@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { useTranslations } from "next-intl"
 import { createClient } from "@/lib/supabase/server"
 import { ArrowRight } from "lucide-react"
 
