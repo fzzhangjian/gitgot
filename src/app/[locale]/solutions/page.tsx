@@ -4,6 +4,10 @@ import { createClient } from "@/lib/supabase/server"
 import { Search, ArrowRight } from "lucide-react"
 import { AdSlot } from "@/components/AdSense"
 
+function normalizeSearchTerm(search?: string) {
+  return search?.trim().replace(/[%,()]/g, "").slice(0, 80)
+}
+
 async function getSolutions(locale: string, search?: string, categorySlug?: string) {
   try {
     const supabase = await createClient()
@@ -28,8 +32,9 @@ async function getSolutions(locale: string, search?: string, categorySlug?: stri
       query = query.eq("category_id", categoryId)
     }
 
-    if (search) {
-      query = query.or(`title_zh.ilike.%${search}%,title_en.ilike.%${search}%,description_zh.ilike.%${search}%,description_en.ilike.%${search}%`)
+    const safeSearch = normalizeSearchTerm(search)
+    if (safeSearch) {
+      query = query.or(`title_zh.ilike.%${safeSearch}%,title_en.ilike.%${safeSearch}%,description_zh.ilike.%${safeSearch}%,description_en.ilike.%${safeSearch}%`)
     }
 
     const { data: raw } = await query.order("published_at", { ascending: false })
@@ -53,7 +58,8 @@ async function getSolutions(locale: string, search?: string, categorySlug?: stri
     )
 
     return solutions
-  } catch {
+  } catch (error) {
+    console.error("Failed to fetch solutions", error)
     return []
   }
 }
@@ -66,7 +72,8 @@ async function getCategories() {
       .select("id, name_zh, name_en, slug, sort_order")
       .order("sort_order")
     return data || []
-  } catch {
+  } catch (error) {
+    console.error("Failed to fetch categories", error)
     return []
   }
 }

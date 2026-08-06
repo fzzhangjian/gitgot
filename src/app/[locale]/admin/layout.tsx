@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { createClient } from "@/lib/supabase/client"
+import { isAdminEmail } from "@/lib/admin"
 import type { User } from "@supabase/supabase-js"
 import { LogOut, Plus, List } from "lucide-react"
 import Link from "next/link"
@@ -52,7 +53,7 @@ export default function AdminLayout({
     )
   }
 
-  if (!user) {
+  if (!user || !isAdminEmail(user.email)) {
     if (typeof window !== "undefined") {
       router.push(`/${locale}/admin/login`)
     }

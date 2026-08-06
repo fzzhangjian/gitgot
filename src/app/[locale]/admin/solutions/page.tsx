@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { createClient } from "@/lib/supabase/client"
 import { Plus, Edit, ExternalLink, Trash2 } from "lucide-react"
@@ -10,9 +9,9 @@ import type { Solution } from "@/lib/types"
 
 export default function AdminSolutionsPage() {
   const t = useTranslations("admin")
-  const router = useRouter()
   const [solutions, setSolutions] = useState<Solution[]>([])
   const [loading, setLoading] = useState(true)
+  const [errorMessage, setErrorMessage] = useState("")
   const [locale, setLocale] = useState("zh")
 
   useEffect(() => {
@@ -28,7 +27,12 @@ export default function AdminSolutionsPage() {
         .select("*, category:categories(*)")
         .order("created_at", { ascending: false })
 
-      if (!error && data) setSolutions(data as Solution[])
+      if (error) {
+        console.error("Failed to fetch admin solutions", error)
+        setErrorMessage(error.message)
+      } else if (data) {
+        setSolutions(data as Solution[])
+      }
       setLoading(false)
     }
     fetch()
@@ -38,7 +42,12 @@ export default function AdminSolutionsPage() {
     if (!confirm(t("confirm_delete"))) return
     const supabase = createClient()
     const { error } = await supabase.from("solutions").delete().eq("id", id)
-    if (!error) setSolutions(solutions.filter((s) => s.id !== id))
+    if (error) {
+      console.error("Failed to delete solution", error)
+      setErrorMessage(error.message)
+      return
+    }
+    setSolutions(solutions.filter((s) => s.id !== id))
   }
 
   if (loading) {
@@ -61,6 +70,12 @@ export default function AdminSolutionsPage() {
           {t("new_solution")}
         </Link>
       </div>
+
+      {errorMessage && (
+        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {errorMessage}
+        </div>
+      )}
 
       <div className="space-y-3">
         {solutions.map((solution) => (
