@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GitGot
 
-## Getting Started
+GitGot is a web catalog of solutions that combine open-source projects from GitHub. Browse published solutions by category or search their titles and descriptions. Each solution can link to the GitHub projects it uses and the original source. The interface is available in Chinese and English.
 
-First, run the development server:
+The app uses Next.js and stores its catalog in Supabase.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Run locally
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Install Node.js 24 and npm, then clone the repository and install its dependencies.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   git clone https://github.com/fzzhangjian/gitgot.git
+   cd gitgot
+   npm ci
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Create a Supabase project for development. Run [`supabase-schema.sql`](supabase-schema.sql) once in the Supabase SQL Editor. It creates the tables and seeds categories. To try a populated catalog, use the Table Editor to add a row to `solutions`. Set a unique `slug`, fill in `title_zh` and `description_zh`, select a seeded category, and set `published` to true. To show a GitHub link, add a row to `projects` with that solution's ID, a `project_name`, and a `github_url`.
 
-## Learn More
+3. Configure read access for the catalog. The schema leaves [Data API grants and Row Level Security policies](https://supabase.com/docs/guides/api/securing-your-api) to the operator. Give the `anon` role read access to `categories`, published rows in `solutions`, and rows in `projects` whose parent solution is published.
 
-To learn more about Next.js, take a look at the following resources:
+4. Create `.env.local` in the repository root with your development project's URL and publishable key (or legacy `anon` key).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```dotenv
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-publishable-or-legacy-anon-key
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Start the development server.
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Browse the catalog
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Open [the English catalog](http://localhost:3000/en/solutions) or [the Chinese catalog](http://localhost:3000/zh/solutions).
+- Enter a search term or select a category to narrow the results.
+- Open a solution to read its details and follow any GitHub project or source links.
+
+## License
+
+[MIT](LICENSE)
