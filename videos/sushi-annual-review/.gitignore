@@ -1,0 +1,4 @@
+node_modules/
+*.otf
+*.ttf
+frame-*.png
