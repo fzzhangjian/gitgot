@@ -16,7 +16,7 @@ curl -fLsS https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/M
 node render.mjs
 ```
 
-输出会覆盖当前目录下的 `sushi-annual-review.mp4`。字体分别用于宋体字幕、年份和毛笔字、印文。两个字体文件均由上游按 SIL OFL 授权，下载后可离线渲染。
+编码成功后才会替换当前目录下的 `sushi-annual-review.mp4`。字体分别用于宋体字幕、年份和毛笔字、印文。两个字体文件均由上游按 SIL OFL 授权，下载后可离线渲染。
 
 ## 单帧预览
 

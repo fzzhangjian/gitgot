@@ -1,7 +1,7 @@
 import { createCanvas, GlobalFonts, Path2D } from '@napi-rs/canvas'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { writeFileSync } from 'node:fs'
+import { renameSync, writeFileSync } from 'node:fs'
 
 const title = '苏轼的年终述职'
 const captions = [
@@ -371,6 +371,7 @@ if (process.argv.length > 2) {
     writeFileSync('frame-' + seconds + '.png', canvas.toBuffer('image/png'))
   }
 } else {
+  const temporary = '.render-' + process.pid + '.mp4'
   const encoder = spawn(
     'ffmpeg',
     [
@@ -399,7 +400,7 @@ if (process.argv.length > 2) {
       '+faststart',
       '-metadata',
       'title=' + title,
-      'sushi-annual-review.mp4',
+      temporary,
     ],
     { stdio: ['pipe', 'inherit', 'inherit'] },
   )
@@ -410,4 +411,5 @@ if (process.argv.length > 2) {
   }
   encoder.stdin.end()
   if ((await result)[0] !== 0) throw Error('FFmpeg failed')
+  renameSync(temporary, 'sushi-annual-review.mp4')
 }
