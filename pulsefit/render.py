@@ -5,6 +5,7 @@ from pathlib import Path
 import io
 import math
 import subprocess
+from tempfile import TemporaryDirectory
 
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -301,7 +302,7 @@ def frame(index):
     return image
 
 
-def render():
+def encode(output):
     cmd = [
         "ffmpeg",
         "-loglevel",
@@ -330,7 +331,7 @@ def render():
         "47",
         "-movflags",
         "+faststart",
-        str(ROOT / "pulsefit_50s.mp4"),
+        str(output),
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
         for index in range(FPS * 50):
@@ -338,6 +339,14 @@ def render():
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError("ffmpeg failed")
+
+
+def render():
+    destination = ROOT / "pulsefit_50s.mp4"
+    with TemporaryDirectory(dir=ROOT) as directory:
+        output = Path(directory) / destination.name
+        encode(output)
+        output.replace(destination)
 
 
 if __name__ == "__main__":
