@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "product": {
+    "slug": "shimu",
+    "brand_cn": "拾木",
+    "brand_en": "Shimu",
+    "category_tagline": "50 页二手家具 App UI 设计",
+    "total_pages_claimed": 50,
+    "sampled_screens_count": 30,
+    "matrix_screens_count": 25,
+    "deliverable_badge": "交互原型 · 线框 + 高保真",
+    "deliverable_variants": ["低保真线框原型", "高保真界面", "落地展示页"],
+    "design_size": { "width": 375, "height": 812 },
+    "logo_svg": "assets/brand/logo.svg"
+  },
+  "video_spec": {
+    "fps": 30,
+    "total_frames": 900,
+    "duration_sec": 30.0,
+    "bpm": 120,
+    "cover_frame": 877,
+    "max_bytes": 100000000,
+    "outputs": [
+      {
+        "preset": "9x16",
+        "width": 1080,
+        "height": 1920,
+        "safe_margin_x": 80,
+        "safe_margin_y": 100,
+        "video_file": "out/shimu-1080x1920.mp4",
+        "cover_file": "out/cover-9x16.jpg"
+      },
+      {
+        "preset": "1x1",
+        "width": 1080,
+        "height": 1080,
+        "safe_margin_x": 64,
+        "safe_margin_y": 56,
+        "video_file": "out/shimu-1080x1080.mp4",
+        "cover_file": "out/cover-1x1.jpg"
+      }
+    ]
+  },
+  "theme": {
+    "dark_bg": "#1B2A21",
+    "dark_radial_from": "#2F4638",
+    "dark_radial_to": "#111C16",
+    "light_bg": "#F6F3EA",
+    "screen_slot_mask_bg": "#F5F6F8",
+    "spec_card_inner_mask_bg": "#FFFFFF",
+    "brand_primary": "#334B3C",
+    "accent_primary": "#DFAB7E",
+    "accent_action": "#945038",
+    "accent_secondary": "#E6EBDE",
+    "pop_scene_bg": "#F2DCC6",
+    "slash_colors": {
+      "frame_420": "#945038",
+      "frame_660": "#1B2A21",
+      "frame_780": "#DFAB7E"
+    },
+    "bg_motif": "7_warm_architectural_lines_minus_27deg"
+  },
+  "facts_boundary": {
+    "verified_claims": [
+      {
+        "claim": "50 页二手家具 App UI 设计（低保真线框原型 / 高保真界面 / 落地展示页）",
+        "evidence": "原文件 0:1 低保真线框原型（50页）+ 1:2 高保真原型（50页）+ 1:3 落地展示页",
+        "scenes": ["01A", "06B", "07B"]
+      },
+      {
+        "claim": "首页商品卡 → 商品详情 → 确认订单 → 预约配送/自提 → 下单成功（335 处真实原型连线）",
+        "evidence": "原型连线 141:4099->141:7163, 141:7213->141:5484, 141:5506->141:5550, 141:5547->141:5608",
+        "scenes": ["02C", "03A", "03B", "03C", "03D"]
+      }
+    ],
+    "demo_only_disclaimer": "卡片浮起、质检勾选高亮、彩纸、对话气泡与空间清单逐层展开为宣传演示动效，不承诺可运行后端、实时估价或开发源码",
+    "forbidden_claims": [
+      "深色模式/暗黑主题（本产品仅含线框与温暖浅色高保真，严禁宣称含深色版）",
+      "可商用授权",
+      "免费永久更新",
+      "含开发源码",
+      "真实可运行 AI 估价服务",
+      "虚构下载量或评分"
+    ]
+  },
+  "interactions": {
+    "touch_points": [
+      { "screen": "h01", "label": "宜家 BILLY 白色书柜商品卡", "cx": 99, "cy": 558, "frame": 228 },
+      { "screen": "h09", "label": "立即购买", "cx": 306, "cy": 750, "frame": 273 },
+      { "screen": "h18", "label": "预约配送 / 自提时间", "cx": 187, "cy": 329, "frame": 333 },
+      { "screen": "h19", "label": "确认预约时段", "cx": 187, "cy": 750, "frame": 365 }
+    ],
+    "dynamic_regions": [
+      { "screen": "h19", "type": "slot_highlight", "rect": [16, 287, 343, 82], "note": "时段胶囊 14:00-16:00 轻弹高亮", "frame": 355 },
+      { "screen": "h20", "type": "confetti_burst", "rect": [156, 123, 64, 64], "start_frame": 374, "end_frame": 395, "pieces": 48, "colors": ["#334B3C", "#DFAB7E", "#945038", "#E6EBDE"] }
+    ],
+    "staged_reveals": [
+      {
+        "screen": "h32",
+        "title_eyebrow": "CHAT",
+        "title_cn": "买卖议价沟通",
+        "start_frame": 546,
+        "step_frames": 12,
+        "rects": [
+          [0, 201, 375, 62],
+          [0, 275, 375, 62],
+          [0, 349, 375, 42],
+          [0, 403, 375, 62],
+          [16, 477, 343, 30]
+        ]
+      },
+      {
+        "screen": "h14",
+        "title_eyebrow": "ROOM LIST",
+        "title_cn": "按空间整屋选购",
+        "start_frame": 612,
+        "step_frames": 5,
+        "rects": [
+          [16, 187, 343, 112],
+          [16, 309, 343, 92],
+          [16, 411, 343, 92],
+          [16, 513, 343, 92]
+        ]
+      }
+    ]
+  },
+  "breakout_cards": {
+    "source_screen": "h10",
+    "title_eyebrow": "INSPECTION",
+    "title_cn": "成色与尺寸报告",
+    "slot_mask_expand_px": 2,
+    "mask_dim_peak": 0.55,
+    "lift_start_frames": [438, 444, 450],
+    "lift_duration_frames": 23,
+    "return_start_frame": 515,
+    "return_end_frame": 537,
+    "note": "Row 0 为尺寸线框图 PNG（#F5F6F8 底）；Row 1 为 4 张独立规格参数矢量 SVG（2x2 保留卡间 8px/10px 真透明缝，原位在白色 Card 内用 #FFFFFF 遮盖）；Row 2 为成色质检 4 项矢量 SVG（可在 456-508 帧逐行做森林绿高亮脉冲）",
+    "cards": [
+      {
+        "id": "report-diagram",
+        "file": "assets/cards/report-diagram.png",
+        "row": 0,
+        "src_rect": [16, 103, 343, 118],
+        "slot_mask_color": "#F5F6F8",
+        "corner_radius": 12,
+        "target_center": [556, 610],
+        "target_center_1x1": [540, 290],
+        "target_rotate_deg": 1.8,
+        "has_baked_shadow": false
+      },
+      {
+        "id": "spec-size",
+        "file": "assets/cards/spec-size.svg",
+        "row": 1,
+        "grid_pos": [0, 0],
+        "src_rect": [28, 273, 156, 50],
+        "slot_mask_color": "#FFFFFF",
+        "corner_radius": 8,
+        "target_center": [512, 920],
+        "target_center_1x1": [525, 505],
+        "target_rotate_deg": -1.8,
+        "has_baked_shadow": false
+      },
+      {
+        "id": "spec-weight",
+        "file": "assets/cards/spec-weight.svg",
+        "row": 1,
+        "grid_pos": [1, 0],
+        "src_rect": [192, 273, 156, 50],
+        "slot_mask_color": "#FFFFFF",
+        "corner_radius": 8,
+        "target_center": [512, 920],
+        "target_center_1x1": [525, 505],
+        "target_rotate_deg": -1.8,
+        "has_baked_shadow": false
+      },
+      {
+        "id": "spec-material",
+        "file": "assets/cards/spec-material.svg",
+        "row": 1,
+        "grid_pos": [0, 1],
+        "src_rect": [28, 333, 156, 50],
+        "slot_mask_color": "#FFFFFF",
+        "corner_radius": 8,
+        "target_center": [512, 920],
+        "target_center_1x1": [525, 505],
+        "target_rotate_deg": -1.8,
+        "has_baked_shadow": false
+      },
+      {
+        "id": "spec-elevator",
+        "file": "assets/cards/spec-elevator.svg",
+        "row": 1,
+        "grid_pos": [1, 1],
+        "src_rect": [192, 333, 156, 50],
+        "slot_mask_color": "#FFFFFF",
+        "corner_radius": 8,
+        "target_center": [512, 920],
+        "target_center_1x1": [525, 505],
+        "target_rotate_deg": -1.8,
+        "has_baked_shadow": false
+      },
+      {
+        "id": "report-checklist",
+        "file": "assets/cards/report-checklist.svg",
+        "row": 2,
+        "src_rect": [16, 439, 343, 247],
+        "slot_mask_color": "#F5F6F8",
+        "corner_radius": 12,
+        "target_center": [540, 1345],
+        "target_center_1x1": [540, 795],
+        "target_rotate_deg": 0,
+        "has_baked_shadow": false
+      }
+    ]
+  },
+  "matrix_5x5": [
+    ["h03", "w09", "h06", "h11", "h15"],
+    ["h07", "h01", "h09", "h13", "h16"],
+    ["w21", "h14", "h10", "h18", "h21"],
+    ["h12", "h17", "h32", "w13", "h22"],
+    ["h04", "h29", "h41", "h46", "w32"]
+  ]
+}
