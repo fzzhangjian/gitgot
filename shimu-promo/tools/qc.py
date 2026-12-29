@@ -206,6 +206,8 @@ def main():
             cover_summary = {"path": str(cp), "width": cs.get("width"), "height": cs.get("height"), "codec": cs.get("codec_name"), "bytes": cp.stat().st_size}
             if cover_summary["width"] != args.expected_width or cover_summary["height"] != args.expected_height:
                 errors.append(f"Cover resolution mismatch: {cover_summary['width']}x{cover_summary['height']}")
+            if cover_summary["codec"] != "mjpeg" or cp.suffix.lower() not in {".jpg", ".jpeg"}:
+                errors.append(f"Cover must be JPEG, got {cover_summary['codec']} ({cp.suffix})")
 
     # Visual inspection artifacts
     overview_frames = [0, 75, 141, 177, 213, 278, 310, 398, 510, 581, 745, 877]
