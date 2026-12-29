@@ -38,7 +38,7 @@
     "bytes": 202545
   },
   "end_hold_ssim": 0.999935,
-  "end_frame_yavg": 111.536,
+  "end_frame_yavg": 111.535,
   "artifacts": {
     "overview": "/home/ubuntu/repos/gitgot/shimu-promo/out/qc/1x1/overview.jpg",
     "cards": "/home/ubuntu/repos/gitgot/shimu-promo/out/qc/1x1/cards.jpg",
