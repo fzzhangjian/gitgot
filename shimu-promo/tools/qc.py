@@ -70,8 +70,9 @@ def measure_loudness(mp4_path: Path):
 
 
 def extract_frame(mp4_path: Path, frame_idx: int, out_path: Path):
+    out_path.unlink(missing_ok=True)
     r = run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4_path), "-vf", f"select='eq(n,{frame_idx})'", "-vsync", "vfr", str(out_path)])
-    if r.returncode != 0:
+    if r.returncode != 0 or not out_path.is_file():
         raise RuntimeError(f"Failed to extract frame {frame_idx}: {r.stderr}")
 
 
@@ -209,40 +210,51 @@ def main():
             if cover_summary["codec"] != "mjpeg" or cp.suffix.lower() not in {".jpg", ".jpeg"}:
                 errors.append(f"Cover must be JPEG, got {cover_summary['codec']} ({cp.suffix})")
 
-    # Visual inspection artifacts
-    overview_frames = [0, 75, 141, 177, 213, 278, 310, 398, 510, 581, 745, 877]
-    sel_overview = "+".join(f"eq(n,{f})" for f in overview_frames)
-    r1 = run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", f"select='{sel_overview}',scale={tile_w}:{tile_h},tile=4x3", "-vsync", "vfr", "-q:v", "2", str(out_dir / "overview.jpg")])
-    if r1.returncode != 0:
-        errors.append(f"Failed generating overview.jpg: {r1.stderr}")
+    end_ssim = end_yavg = None
+    artifacts = {}
+    if v_summary:
+        try:
+            # Visual inspection artifacts
+            overview_frames = [0, 75, 141, 177, 213, 278, 310, 398, 510, 581, 745, 877]
+            sel_overview = "+".join(f"eq(n,{f})" for f in overview_frames)
+            r1 = run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", f"select='{sel_overview}',scale={tile_w}:{tile_h},tile=4x3", "-vsync", "vfr", "-q:v", "2", str(out_dir / "overview.jpg")])
+            if r1.returncode != 0:
+                errors.append(f"Failed generating overview.jpg: {r1.stderr}")
 
-    card_frames = [438, 448, 456, 463, 480, 510, 525, 531, 537]
-    sel_cards = "+".join(f"eq(n,{f})" for f in card_frames)
-    r2 = run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", f"select='{sel_cards}',scale={tile_w}:{tile_h},tile=3x3", "-vsync", "vfr", "-q:v", "2", str(out_dir / "cards.jpg")])
-    if r2.returncode != 0:
-        errors.append(f"Failed generating cards.jpg: {r2.stderr}")
+            card_frames = [438, 448, 456, 463, 480, 510, 525, 531, 537]
+            sel_cards = "+".join(f"eq(n,{f})" for f in card_frames)
+            r2 = run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", f"select='{sel_cards}',scale={tile_w}:{tile_h},tile=3x3", "-vsync", "vfr", "-q:v", "2", str(out_dir / "cards.jpg")])
+            if r2.returncode != 0:
+                errors.append(f"Failed generating cards.jpg: {r2.stderr}")
 
-    extract_frame(mp4, args.breakout_frame, out_dir / f"frame{args.breakout_frame}.png")
+            extract_frame(mp4, args.breakout_frame, out_dir / f"frame{args.breakout_frame}.png")
 
-    # End-hold readability check (gentle ambient background drift is OK; catch major jump or black fadeout)
-    f_a = out_dir / "_end_a.png"
-    f_b = out_dir / "_end_b.png"
-    extract_frame(mp4, args.end_hold_start, f_a)
-    extract_frame(mp4, args.end_hold_end, f_b)
-    end_ssim = calc_ssim(f_a, f_b)
-    # Test the actual last frame separately from the end-hold comparison.
-    last_frame = out_dir / "_last.png"
-    extract_frame(mp4, v_summary["nb_frames"] - 1, last_frame)
-    r_luma = run(["ffmpeg", "-v", "info", "-i", str(last_frame), "-vf", "signalstats,metadata=print:file=-", "-f", "null", "-"])
-    m_luma = re.search(r"lavfi\.signalstats\.YAVG=([0-9.]+)", r_luma.stdout + "\n" + r_luma.stderr)
-    end_yavg = float(m_luma.group(1)) if m_luma else None
-    f_a.unlink(missing_ok=True)
-    f_b.unlink(missing_ok=True)
-    last_frame.unlink(missing_ok=True)
-    if end_ssim is not None and end_ssim < 0.55:
-        warnings.append(f"End hold frames {args.end_hold_start} vs {args.end_hold_end} moved heavily (SSIM={end_ssim:.4f})")
-    if end_yavg is not None and end_yavg < 18.0:
-        errors.append(f"End frame appears faded to black (YAVG={end_yavg:.1f} < 18)")
+            # End-hold readability check (gentle ambient background drift is OK; catch major jump or black fadeout)
+            f_a = out_dir / "_end_a.png"
+            f_b = out_dir / "_end_b.png"
+            extract_frame(mp4, args.end_hold_start, f_a)
+            extract_frame(mp4, args.end_hold_end, f_b)
+            end_ssim = calc_ssim(f_a, f_b)
+            # Test the actual last frame separately from the end-hold comparison.
+            last_frame = out_dir / "_last.png"
+            extract_frame(mp4, v_summary["nb_frames"] - 1, last_frame)
+            r_luma = run(["ffmpeg", "-v", "info", "-i", str(last_frame), "-vf", "signalstats,metadata=print:file=-", "-f", "null", "-"])
+            m_luma = re.search(r"lavfi\.signalstats\.YAVG=([0-9.]+)", r_luma.stdout + "\n" + r_luma.stderr)
+            end_yavg = float(m_luma.group(1)) if m_luma else None
+            f_a.unlink(missing_ok=True)
+            f_b.unlink(missing_ok=True)
+            last_frame.unlink(missing_ok=True)
+            if end_ssim is not None and end_ssim < 0.55:
+                warnings.append(f"End hold frames {args.end_hold_start} vs {args.end_hold_end} moved heavily (SSIM={end_ssim:.4f})")
+            if end_yavg is not None and end_yavg < 18.0:
+                errors.append(f"End frame appears faded to black (YAVG={end_yavg:.1f} < 18)")
+            artifacts = {
+                "overview": str(out_dir / "overview.jpg"),
+                "cards": str(out_dir / "cards.jpg"),
+                "breakout_fullres": str(out_dir / f"frame{args.breakout_frame}.png"),
+            }
+        except RuntimeError as exc:
+            errors.append(str(exc))
 
     report = {
         "status": "PASS" if not errors else "FAIL",
@@ -256,11 +268,7 @@ def main():
         "cover": cover_summary,
         "end_hold_ssim": end_ssim,
         "end_frame_yavg": end_yavg,
-        "artifacts": {
-            "overview": str(out_dir / "overview.jpg"),
-            "cards": str(out_dir / "cards.jpg"),
-            "breakout_fullres": str(out_dir / f"frame{args.breakout_frame}.png"),
-        },
+        "artifacts": artifacts,
         "errors": errors,
         "warnings": warnings,
     }
