@@ -16,6 +16,7 @@ import re
 import struct
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 
@@ -185,6 +186,9 @@ def main():
             errors.append(f"Audio sample_rate must be 48000, got {a_summary['sample_rate']}")
         if a_summary["channels"] != 2:
             errors.append(f"Audio must be stereo (2ch), got {a_summary['channels']}")
+        expected_duration = float(args.expected_frames / Fraction(args.expected_fps))
+        if abs(a_summary["duration"] - expected_duration) > 0.001:
+            errors.append(f"Audio duration mismatch: {a_summary['duration']:.3f}s != {expected_duration:.3f}s")
         loudness = measure_loudness(mp4)
         tp = loudness.get("true_peak_dbfs")
         if tp is not None and tp > -0.5:
