@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "preset": "9x16",
+  "video_path": "/home/ubuntu/repos/gitgot/shimu-promo/out/shimu-1080x1920.mp4",
+  "size_bytes": 14750340,
+  "faststart": true,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "nb_frames": 900,
+    "duration": 30.0,
+    "color_space": "bt709",
+    "color_range": "tv",
+    "bit_rate": 3671819
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bit_rate": 252566,
+    "duration": 30.0
+  },
+  "loudness": {
+    "integrated_lufs": -15.1,
+    "lra_lu": 2.7,
+    "true_peak_dbfs": -2.8
+  },
+  "cover": {
+    "path": "/home/ubuntu/repos/gitgot/shimu-promo/out/cover-9x16.jpg",
+    "width": 1080,
+    "height": 1920,
+    "codec": "mjpeg",
+    "bytes": 301255
+  },
+  "end_hold_ssim": 0.999958,
+  "end_frame_yavg": 123.651,
+  "artifacts": {
+    "overview": "/home/ubuntu/repos/gitgot/shimu-promo/out/qc/9x16/overview.jpg",
+    "cards": "/home/ubuntu/repos/gitgot/shimu-promo/out/qc/9x16/cards.jpg",
+    "breakout_fullres": "/home/ubuntu/repos/gitgot/shimu-promo/out/qc/9x16/frame510.png"
+  },
+  "errors": [],
+  "warnings": []
+}

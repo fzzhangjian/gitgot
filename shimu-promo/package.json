@@ -1,0 +1,17 @@
+{
+  "name": "shimu-promo",
+  "private": true,
+  "scripts": {
+    "review": "node render.mjs --review",
+    "render": "python3 tools/inputs.py --root . && node render.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.409",
+    "@remotion/bundler": "4.0.409",
+    "@remotion/renderer": "4.0.409",
+    "@fontsource/montserrat": "5.2.6",
+    "@fontsource/barlow-condensed": "5.2.5"
+  }
+}
