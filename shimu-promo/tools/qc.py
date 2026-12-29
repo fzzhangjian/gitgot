@@ -230,12 +230,15 @@ def main():
     extract_frame(mp4, args.end_hold_start, f_a)
     extract_frame(mp4, args.end_hold_end, f_b)
     end_ssim = calc_ssim(f_a, f_b)
-    # Check last frame is not black screen
-    r_luma = run(["ffmpeg", "-v", "info", "-i", str(f_b), "-vf", "signalstats,metadata=print:file=-", "-f", "null", "-"])
+    # Test the actual last frame separately from the end-hold comparison.
+    last_frame = out_dir / "_last.png"
+    extract_frame(mp4, v_summary["nb_frames"] - 1, last_frame)
+    r_luma = run(["ffmpeg", "-v", "info", "-i", str(last_frame), "-vf", "signalstats,metadata=print:file=-", "-f", "null", "-"])
     m_luma = re.search(r"lavfi\.signalstats\.YAVG=([0-9.]+)", r_luma.stdout + "\n" + r_luma.stderr)
     end_yavg = float(m_luma.group(1)) if m_luma else None
     f_a.unlink(missing_ok=True)
     f_b.unlink(missing_ok=True)
+    last_frame.unlink(missing_ok=True)
     if end_ssim is not None and end_ssim < 0.55:
         warnings.append(f"End hold frames {args.end_hold_start} vs {args.end_hold_end} moved heavily (SSIM={end_ssim:.4f})")
     if end_yavg is not None and end_yavg < 18.0:
