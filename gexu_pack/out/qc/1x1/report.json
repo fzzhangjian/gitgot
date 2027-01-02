@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "preset": "1x1",
-  "video_path": "/home/ubuntu/repos/gitgot/gexu_pack/out/gexu-1080x1080.mp4",
+  "video_path": "../../gexu-1080x1080.mp4",
   "size_bytes": 6389040,
   "faststart": true,
   "video": {
@@ -31,7 +31,7 @@
     "true_peak_dbfs": -2.8
   },
   "cover": {
-    "path": "/home/ubuntu/repos/gitgot/gexu_pack/out/cover-1x1.jpg",
+    "path": "../../cover-1x1.jpg",
     "width": 1080,
     "height": 1080,
     "codec": "mjpeg",
@@ -40,9 +40,9 @@
   "end_hold_ssim": 0.999911,
   "end_frame_yavg": 58.7497,
   "artifacts": {
-    "overview": "/home/ubuntu/repos/gitgot/gexu_pack/out/qc/1x1/overview.jpg",
-    "cards": "/home/ubuntu/repos/gitgot/gexu_pack/out/qc/1x1/cards.jpg",
-    "breakout_fullres": "/home/ubuntu/repos/gitgot/gexu_pack/out/qc/1x1/frame510.png"
+    "overview": "overview.jpg",
+    "cards": "cards.jpg",
+    "breakout_fullres": "frame510.png"
   },
   "errors": [],
   "warnings": []

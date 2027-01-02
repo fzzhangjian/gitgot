@@ -199,7 +199,7 @@ def main():
         else:
             cinfo = probe_json(cp)
             cs = cinfo["streams"][0]
-            cover_summary = {"path": str(cp), "width": cs.get("width"), "height": cs.get("height"), "codec": cs.get("codec_name"), "bytes": cp.stat().st_size}
+            cover_summary = {"path": os.path.relpath(cp, out_dir), "width": cs.get("width"), "height": cs.get("height"), "codec": cs.get("codec_name"), "bytes": cp.stat().st_size}
             if cover_summary["width"] != args.expected_width or cover_summary["height"] != args.expected_height:
                 errors.append(f"Cover resolution mismatch: {cover_summary['width']}x{cover_summary['height']}")
 
@@ -238,7 +238,7 @@ def main():
     report = {
         "status": "PASS" if not errors else "FAIL",
         "preset": args.preset or f"{exp_w}x{exp_h}",
-        "video_path": str(mp4),
+        "video_path": os.path.relpath(mp4, out_dir),
         "size_bytes": size_bytes,
         "faststart": faststart_ok,
         "video": v_summary,
@@ -248,9 +248,9 @@ def main():
         "end_hold_ssim": end_ssim,
         "end_frame_yavg": end_yavg,
         "artifacts": {
-            "overview": str(out_dir / "overview.jpg"),
-            "cards": str(out_dir / "cards.jpg"),
-            "breakout_fullres": str(out_dir / f"frame{args.breakout_frame}.png"),
+            "overview": "overview.jpg",
+            "cards": "cards.jpg",
+            "breakout_fullres": f"frame{args.breakout_frame}.png",
         },
         "errors": errors,
         "warnings": warnings,
