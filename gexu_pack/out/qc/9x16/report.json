@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "preset": "9x16",
+  "video_path": "../../gexu-1080x1920.mp4",
+  "size_bytes": 10910752,
+  "faststart": true,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "nb_frames": 900,
+    "duration": 30.0,
+    "color_space": "bt709",
+    "color_range": "tv",
+    "bit_rate": 2669713
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bit_rate": 230749,
+    "duration": 30.0
+  },
+  "loudness": {
+    "integrated_lufs": -15.3,
+    "lra_lu": 5.8,
+    "true_peak_dbfs": -2.8
+  },
+  "cover": {
+    "path": "../../cover-9x16.jpg",
+    "width": 1080,
+    "height": 1920,
+    "codec": "mjpeg",
+    "bytes": 459936
+  },
+  "end_hold_ssim": 0.999894,
+  "end_frame_yavg": 47.6425,
+  "artifacts": {
+    "overview": "overview.jpg",
+    "cards": "cards.jpg",
+    "breakout_fullres": "frame510.png"
+  },
+  "errors": [],
+  "warnings": []
+}

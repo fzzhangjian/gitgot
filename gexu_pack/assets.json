@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0",
+  "screens": [
+    { "id": "d01", "file": "assets/screens/d01.png", "role": "hero", "variant": "dark", "title": "T01 启动页" },
+    { "id": "d06", "file": "assets/screens/d06.png", "role": "hero", "variant": "dark", "title": "T06 首页" },
+    { "id": "d08", "file": "assets/screens/d08.png", "role": "hero", "variant": "dark", "title": "T08 预约购票" },
+    { "id": "d09", "file": "assets/screens/d09.png", "role": "hero", "variant": "dark", "title": "T09 选择日期" },
+    { "id": "d11", "file": "assets/screens/d11.png", "role": "hero", "variant": "dark", "title": "T11 确认订单" },
+    { "id": "d12", "file": "assets/screens/d12.png", "role": "hero", "variant": "dark", "title": "T12 预约成功" },
+    { "id": "d13", "file": "assets/screens/d13.png", "role": "hero", "variant": "dark", "title": "T13 电子门票" },
+    { "id": "d15", "file": "assets/screens/d15.png", "role": "hero", "variant": "dark", "title": "T15 园区导览" },
+    { "id": "d18", "file": "assets/screens/d18.png", "role": "closeup", "variant": "dark", "title": "T18 语音讲解" },
+    { "id": "d19", "file": "assets/screens/d19.png", "role": "closeup", "variant": "dark", "title": "T19 读阁 · 滕王阁序" },
+    { "id": "w06", "file": "assets/screens/w06.png", "role": "hero", "variant": "wireframe", "title": "T06 首页（线框）" },
+    { "id": "w08", "file": "assets/screens/w08.png", "role": "hero", "variant": "wireframe", "title": "T08 预约购票（线框）" },
+
+    { "id": "d02", "file": "assets/screens/d02.png", "role": "matrix", "variant": "dark", "title": "T02 引导页" },
+    { "id": "d03", "file": "assets/screens/d03.png", "role": "matrix", "variant": "dark", "title": "T03 登录" },
+    { "id": "d04", "file": "assets/screens/d04.png", "role": "matrix", "variant": "dark", "title": "T04 注册账号" },
+    { "id": "d05", "file": "assets/screens/d05.png", "role": "matrix", "variant": "dark", "title": "T05 选择兴趣" },
+    { "id": "d07", "file": "assets/screens/d07.png", "role": "matrix", "variant": "dark", "title": "T07 搜索" },
+    { "id": "d10", "file": "assets/screens/d10.png", "role": "matrix", "variant": "dark", "title": "T10 游客信息" },
+    { "id": "d14", "file": "assets/screens/d14.png", "role": "matrix", "variant": "dark", "title": "T14 我的门票" },
+    { "id": "d16", "file": "assets/screens/d16.png", "role": "matrix", "variant": "dark", "title": "T16 游览路线" },
+    { "id": "d17", "file": "assets/screens/d17.png", "role": "matrix", "variant": "dark", "title": "T17 景点详情" },
+    { "id": "d20", "file": "assets/screens/d20.png", "role": "matrix", "variant": "dark", "title": "T20 夜游指南" },
+    { "id": "d21", "file": "assets/screens/d21.png", "role": "matrix", "variant": "dark", "title": "T21 交通指南" },
+    { "id": "d22", "file": "assets/screens/d22.png", "role": "matrix", "variant": "dark", "title": "T22 消息与公告" },
+    { "id": "d23", "file": "assets/screens/d23.png", "role": "matrix", "variant": "dark", "title": "T23 我的" },
+    { "id": "d24", "file": "assets/screens/d24.png", "role": "matrix", "variant": "dark", "title": "T24 我的收藏" },
+    { "id": "d25", "file": "assets/screens/d25.png", "role": "matrix", "variant": "dark", "title": "T25 账号与设置" },
+
+    { "id": "w01", "file": "assets/screens/w01.png", "role": "matrix", "variant": "wireframe", "title": "T01 启动页（线框）" },
+    { "id": "w02", "file": "assets/screens/w02.png", "role": "matrix", "variant": "wireframe", "title": "T02 引导页（线框）" },
+    { "id": "w03", "file": "assets/screens/w03.png", "role": "matrix", "variant": "wireframe", "title": "T03 登录（线框）" },
+    { "id": "w04", "file": "assets/screens/w04.png", "role": "matrix", "variant": "wireframe", "title": "T04 注册账号（线框）" },
+    { "id": "w05", "file": "assets/screens/w05.png", "role": "matrix", "variant": "wireframe", "title": "T05 选择兴趣（线框）" },
+    { "id": "w12", "file": "assets/screens/w12.png", "role": "matrix", "variant": "wireframe", "title": "T12 预约成功（线框）" },
+    { "id": "w15", "file": "assets/screens/w15.png", "role": "matrix", "variant": "wireframe", "title": "T15 园区导览（线框）" },
+    { "id": "w18", "file": "assets/screens/w18.png", "role": "matrix", "variant": "wireframe", "title": "T18 语音讲解（线框）" },
+    { "id": "w23", "file": "assets/screens/w23.png", "role": "matrix", "variant": "wireframe", "title": "T23 我的（线框）" },
+    { "id": "w25", "file": "assets/screens/w25.png", "role": "matrix", "variant": "wireframe", "title": "T25 账号与设置（线框）" }
+  ],
+  "cards": [
+    { "id": "home-hero", "file": "assets/cards/home-hero.png", "src_screen": "d06", "width": 993, "height": 681 },
+    { "id": "home-audio", "file": "assets/cards/home-audio.png", "src_screen": "d06", "width": 993, "height": 216 },
+    { "id": "home-river", "file": "assets/cards/home-river.png", "src_screen": "d06", "width": 480, "height": 339 },
+    { "id": "home-ink", "file": "assets/cards/home-ink.png", "src_screen": "d06", "width": 480, "height": 339 }
+  ]
+}
