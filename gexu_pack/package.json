@@ -1,0 +1,19 @@
+{
+  "name": "gexu",
+  "private": true,
+  "scripts": {
+    "frames": "node frames.mjs",
+    "check": "node prepare.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "6.0.3",
+    "@fontsource/montserrat": "6.0.2",
+    "@remotion/bundler": "4.0.409",
+    "@remotion/renderer": "4.0.409",
+    "@types/react": "19.3.4",
+    "react": "19.1.2",
+    "react-dom": "19.1.2",
+    "remotion": "4.0.409",
+    "typescript": "5.9.3"
+  }
+}

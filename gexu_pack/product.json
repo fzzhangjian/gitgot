@@ -1,0 +1,194 @@
+{
+  "schema_version": "2.0",
+  "product": {
+    "slug": "gexu",
+    "brand_cn": "阁序",
+    "brand_en": "TENGWANG PAVILION",
+    "category_tagline": "25 页滕王阁旅游 App UI 设计",
+    "total_pages_claimed": 25,
+    "sampled_screens_count": 37,
+    "matrix_screens_count": 25,
+    "deliverable_badge": "交互原型 · 线框 + 高保真",
+    "deliverable_variants": ["低保真线框", "高保真夜金版"],
+    "design_size": { "width": 375, "height": 812 }
+  },
+  "video_spec": {
+    "fps": 30,
+    "total_frames": 900,
+    "duration_sec": 30.0,
+    "bpm": 120,
+    "cover_frame": 877,
+    "max_bytes": 100000000,
+    "outputs": [
+      {
+        "preset": "9x16",
+        "width": 1080,
+        "height": 1920,
+        "safe_margin_x": 80,
+        "safe_margin_y": 100,
+        "video_file": "out/gexu-1080x1920.mp4",
+        "cover_file": "out/cover-9x16.jpg"
+      },
+      {
+        "preset": "1x1",
+        "width": 1080,
+        "height": 1080,
+        "safe_margin_x": 64,
+        "safe_margin_y": 56,
+        "video_file": "out/gexu-1080x1080.mp4",
+        "cover_file": "out/cover-1x1.jpg"
+      }
+    ]
+  },
+  "theme": {
+    "dark_bg": "#121110",
+    "dark_radial_from": "#2B241A",
+    "dark_radial_to": "#0A0908",
+    "card_bg": "#1B1917",
+    "light_bg": "#EFE5D3",
+    "screen_slot_mask_bg": "#121110",
+    "accent_primary": "#CEAC74",
+    "accent_action": "#E5C793",
+    "accent_secondary": "#F1E8D9",
+    "muted_text": "#ACA396",
+    "pop_scene_bg": "#EFE5D3",
+    "pop_scene_fg": "#121110",
+    "slash_colors": {
+      "frame_420": "#CEAC74",
+      "frame_660": "#121110",
+      "frame_780": "#E5C793"
+    },
+    "bg_motif": "subtle_eave_ripple_arcs_gold_0.08"
+  },
+  "facts_boundary": {
+    "verified_claims": [
+      {
+        "claim": "25 页滕王阁旅游 App UI 设计（低保真线框 + 高保真夜金版）",
+        "evidence": "原设计工程低保真原型与高保真原型各含 T01–T25 共 25 个独立业务页",
+        "scenes": ["01A", "06B", "07B"]
+      },
+      {
+        "claim": "预约购票闭环：T08 预约购票 → T09 选择日期 → T11 确认订单 → T12 预约成功",
+        "evidence": "已核实真实页面跳转热区 T08(22,657,331,46)→T09、T09(22,723,331,46)→T10→T11、T11(22,723,331,46)→T12",
+        "scenes": ["03A", "03B", "03C", "03D"]
+      },
+      {
+        "claim": "文化听读模块：T18 语音讲解 → T19 读阁 · 滕王阁序",
+        "evidence": "已核实真实页面跳转热区 T18(22,641,331,57)→T19",
+        "scenes": ["05A", "05B"]
+      }
+    ],
+    "demo_only_disclaimer": "点击波纹、音频进度跳动、金箔粒子、卡片破屏浮出为宣传演示动效；票种、价格与示意二维码仅作界面展示，不承诺可运行后端服务或开发源码",
+    "forbidden_claims": [
+      "严禁出现任何特定源文件格式或设计工具品牌/Logo",
+      "可商用授权",
+      "免费永久更新",
+      "含前端开发源码",
+      "真实可运行票务/AI 服务",
+      "虚构下载量或评分"
+    ]
+  },
+  "interactions": {
+    "touch_points": [
+      { "screen": "d06", "label": "开始园区导览", "cx": 188, "cy": 413, "frame": 228 },
+      { "screen": "d08", "label": "选择参观日期", "cx": 188, "cy": 680, "frame": 273 },
+      { "screen": "d09", "label": "下一步·填写游客信息", "cx": 188, "cy": 746, "frame": 318 },
+      { "screen": "d11", "label": "确认并支付 ¥50.00", "cx": 188, "cy": 746, "frame": 360 }
+    ],
+    "dynamic_regions": [
+      { "screen": "d12", "type": "confetti_burst", "rect": [118, 96, 140, 140], "start_frame": 376, "end_frame": 398, "pieces": 42, "palette": ["#CEAC74", "#E5C793", "#F1E8D9"] },
+      { "screen": "d18", "type": "audio_progress_pulse", "rect": [38, 248, 298, 10], "start_frame": 546, "end_frame": 602 }
+    ],
+    "staged_reveals": [
+      {
+        "screen": "d18",
+        "start_frame": 546,
+        "step_frames": 10,
+        "rects": [
+          [22, 56, 331, 276],
+          [22, 390, 331, 56],
+          [22, 446, 331, 56],
+          [22, 502, 331, 56]
+        ]
+      },
+      {
+        "screen": "d19",
+        "start_frame": 612,
+        "step_frames": 9,
+        "rects": [
+          [22, 103, 331, 163],
+          [22, 348, 331, 90],
+          [22, 461, 331, 105]
+        ]
+      }
+    ]
+  },
+  "breakout_cards": {
+    "source_screen": "d06",
+    "slot_mask_expand_px": 2,
+    "mask_dim_peak": 0.68,
+    "lift_start_frames": [438, 444, 450],
+    "lift_duration_frames": 23,
+    "return_start_frame": 515,
+    "return_end_frame": 537,
+    "cards": [
+      {
+        "id": "home-hero",
+        "file": "assets/cards/home-hero.png",
+        "row": 0,
+        "src_rect": [22, 56, 331, 227],
+        "radius": 15,
+        "target_center": [540, 610],
+        "target_center_1x1": [540, 335],
+        "target_rotate_deg": 1.8,
+        "has_baked_shadow": false
+      },
+      {
+        "id": "home-audio",
+        "file": "assets/cards/home-audio.png",
+        "row": 1,
+        "src_rect": [22, 300, 331, 72],
+        "radius": 15,
+        "target_center": [540, 995],
+        "target_center_1x1": [540, 585],
+        "target_rotate_deg": -1.6,
+        "has_baked_shadow": false
+      },
+      {
+        "id": "home-river",
+        "file": "assets/cards/home-river.png",
+        "row": 2,
+        "src_rect": [22, 516, 160, 113],
+        "radius": 15,
+        "target_center": [370, 1345],
+        "target_center_1x1": [400, 815],
+        "target_rotate_deg": -1.5,
+        "has_baked_shadow": false
+      },
+      {
+        "id": "home-ink",
+        "file": "assets/cards/home-ink.png",
+        "row": 2,
+        "src_rect": [193, 516, 160, 113],
+        "radius": 15,
+        "target_center": [710, 1345],
+        "target_center_1x1": [680, 815],
+        "target_rotate_deg": 1.5,
+        "has_baked_shadow": false
+      }
+    ]
+  },
+  "matrix_5x5": [
+    ["w01", "d15", "w03", "d04", "w05"],
+    ["d06", "w08", "d11", "w12", "d13"],
+    ["w15", "d16", "w02", "d18", "w23"],
+    ["d01", "w04", "d19", "w06", "d20"],
+    ["w25", "d08", "d09", "d12", "w18"]
+  ],
+  "finale": {
+    "left_phone": "w08",
+    "center_phone": "d01",
+    "right_phone": "d13",
+    "bottom_badge": "交互原型 · 线框 + 高保真"
+  }
+}
