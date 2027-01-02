@@ -713,7 +713,7 @@ function Matrix() {
     <>
       <AbsoluteFill
         style={{
-          transform: `rotate(${mix(-17, -8, zoom)}deg) scale(${mix(1.36, 0.8, zoom)})`,
+          transform: `rotate(${mix(-17, -2, zoom)}deg) scale(${mix(1.36, sq ? 0.24 : 0.435, zoom)})`,
         }}
       >
         {data.matrix_5x5.map((column, i) =>
@@ -724,7 +724,7 @@ function Matrix() {
                 ...abs,
                 width: 328,
                 height: 710,
-                left: 376 + (i - 2) * 355,
+                left: 376 + (i - 2) * mix(355, sq ? 720 : 406, zoom),
                 top:
                   (sq ? 540 : 960) -
                   355 +
