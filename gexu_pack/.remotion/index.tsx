@@ -707,13 +707,15 @@ function Detail() {
 
 function Matrix() {
   const { sq, f } = useShot();
-  const zoom = smooth(f, at["06A"], 690);
+  const zoom = smooth(f, at["06A"], at["06B"]);
+  // Keep the wall oversized. The steady drift continues after the pullback.
+  const scroll = mix(-380, -30, zoom) + 2.5 * (f - at["06A"]);
   const enter = spring(f, 697, 722);
   return (
     <>
       <AbsoluteFill
         style={{
-          transform: `rotate(${mix(-17, -2, zoom)}deg) scale(${mix(1.36, sq ? 0.24 : 0.435, zoom)})`,
+          transform: `rotate(${mix(-17, -8, zoom)}deg) scale(${mix(1.38, 0.88, zoom)})`,
         }}
       >
         {data.matrix_5x5.map((column, i) =>
@@ -724,12 +726,12 @@ function Matrix() {
                 ...abs,
                 width: 328,
                 height: 710,
-                left: 376 + (i - 2) * mix(355, sq ? 720 : 406, zoom),
+                left: 376 + (i - 2) * 355,
                 top:
                   (sq ? 540 : 960) -
                   355 +
                   (j - 2) * 745 +
-                  (i % 2 ? 1 : -1) * (380 * (1 - zoom) + 105 - (f - 660) * 1.5),
+                  (i % 2 ? 1 : -1) * scroll,
                 overflow: "hidden",
                 borderRadius: 30,
               }}
@@ -740,7 +742,11 @@ function Matrix() {
         )}
       </AbsoluteFill>
       <AbsoluteFill
-        style={{ background: ink, opacity: 0.84 * smooth(f, at["06B"], 714) }}
+        style={{
+          background:
+            "radial-gradient(ellipse closest-side, rgba(18,17,16,0.82) 0% 62%, rgba(18,17,16,0.78) 75%, rgba(18,17,16,0.55) 88%, rgba(18,17,16,0.33) 100%, rgba(18,17,16,0.3) 115%)",
+          opacity: smooth(f, at["06B"], 714),
+        }}
       />
       <AbsoluteFill
         style={{
@@ -748,6 +754,7 @@ function Matrix() {
           justifyContent: "center",
           transform: `scale(${enter})`,
           opacity: enter,
+          textShadow: "0 3px 12px rgba(10,9,8,0.8)",
         }}
       >
         <div style={{ fontSize: 86 }}>

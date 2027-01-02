@@ -2,7 +2,7 @@
   "status": "PASS",
   "preset": "1x1",
   "video_path": "../../gexu-1080x1080.mp4",
-  "size_bytes": 5891055,
+  "size_bytes": 6836668,
   "faststart": true,
   "video": {
     "codec": "h264",
@@ -16,7 +16,7 @@
     "duration": 30.0,
     "color_space": "bt709",
     "color_range": "tv",
-    "bit_rate": 1331117
+    "bit_rate": 1583310
   },
   "audio": {
     "codec": "aac",
